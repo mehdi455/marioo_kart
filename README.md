@@ -56,15 +56,15 @@ marioo_kart/
 
 ## Physique de la voiture (`model/car.py`)
 
-À chaque frame :
-1. **Rotation** : modèle bicyclette, `vitesse_rotation = v_avant * tan(braquage) / empattement`.
-   En marche arrière la vitesse est négative, donc le virage s'inverse.
-2. La vitesse est décomposée en **composante avant** et **composante latérale**.
-3. **Accélération** (gaz / frein / boost) multipliée par la **traction** du terrain.
+pour chaque frame :
+1. **Rotation** :  `vitesse_rotation = v_avant * tan(braquage) / empattement`.
+   En marche arriere la vitesse est negative, donc le virage s'inverse.
+2. La vitesse est décomposee en **composante avant** et **composante latérale**.
+3. **Accélération** (gaz /  frein  / boost) qui est multipliee par la **traction** du terrain.
 4. **Frottement de l'air** sur les deux composantes.
-5. **Dérapage** : pour annuler la vitesse latérale en une frame, il faut une accélération
-   `|v_lat| / dt`. Si elle est inférieure au **grip** du terrain (× `GRIP_SCALE = 0.87`),
-   la voiture adhère. Sinon elle dérape et la vitesse latérale ne diminue que du
+5. **Dérapage** : pour annuler la vitesse laterale en une frame, il faut une accélération
+   `|v_lat| / dt`.Si elle est inferieure au **grip** du terrain(× `GRIP_SCALE = 0.87`),
+   la voiture adhere.Sinon elle derape et la vitesse latérale diminue que du
    **frottement de glissement** du terrain.
 
 | Terrain | Traction | Grip | Frottement en dérapage |
@@ -73,19 +73,19 @@ marioo_kart/
 | Herbe   | 0.6      | 600  | 700  |
 | Terre   | 0.55     | 350  | 400  |
 | Glace   | 0.35     | 80   | 30   |
-| Vide    | retour au dernier checkpoint, vitesse nulle | | |
+| Vide    | retour au dernier checkpoint  | | |
 
 ## Blocs et règles
 
-- **C** checkpoint : les cases `C` voisines forment un seul checkpoint.
-- **Ligne d'arrivée** (damier) : valide un tour si tous les checkpoints ont été passés.
-- **B** boost : bonus d'accélération pendant 0,8 s.
-- **1 / 2** : positions de départ.
-- Le premier joueur qui termine tous les tours gagne. Cette logique est dans `RaceCoordinator`.
+- **C** checkpoint : les cases `C`  forment un seul checkpoint .
+- **Ligne d'arrivée**  : valide un tour si tous les checkpoints ont ete passes.
+- **B** boost : bonus d'accélération pendant 0,8s.
+- **1 / 2** :positions de départ.
+- Le premier joueur qui termine tous les tours gagne.Cette logique est implementer dans `RaceCoordinator`.
 
 ## Ajouter un circuit
 
-Créer un fichier `.txt` dans `circuits/` (grille 16 × 12) :
+Créer un fichier `.txt` dans `circuits/` ( grille 16×12 ) :
 
 ```
 name=Mon circuit
@@ -99,17 +99,16 @@ laps=3
 
 ## Déclaration d'utilisation de l'IA
 
-J'ai réalisé ce projet seul. J'ai fait moi-même le raisonnement et la conception du jeu.
-J'ai utilisé Claude (IA d'Anthropic) surtout pour le débogage, puis à la fin pour
-simplifier le code et les commentaires.
+J'ai réalisé ce projet seul. J'ai fait moi-même le raisonnement et la conception de certaine parties du jeu et vue que je suis seul et pour vérifier si le bon fonctionnement de mes parties j ai demender a Claude de finir les parties restantes pour avoir le jeux fonctionel    .
+J'ai utilisé Claude surtout pour le débogage ( j ai eu des boucles infinis plusieurs fois et même des erreurs de syntax , et parfois pour simplifier des parties de codes  .
 
 | Usage | Utilisé ? |
 |-------|-----------|
-| Traduire ou expliquer le sujet | Oui, ponctuellement : vérifier quelles fonctionnalités étaient obligatoires pour SYSCOM |
-| Aide à la conception | Non, la conception et le raisonnement sont de moi |
-| Écriture du code | Oui, en partie : Claude a simplifié et réécrit le code à la fin du projet pour le rendre plus lisible, sans changer le fonctionnement du jeu |
-| Débogage | Oui : erreurs de syntaxe, erreurs de raisonnement sur les circuits, utilisation des constantes, relations entre les classes |
-| Commentaires et docstrings | Oui : Claude les a réécrits en français simple, je les ai relus |
-| Diagramme UML | Non (non demandé pour SYSCOM) |
+| Traduire ou expliquer le sujet | Oui, ponctuellement  |
+| Aide à la conception | parfois , la conception et le raisonnement sont de moi |
+| Écriture du code | Oui, pour la deuxieme partie  : Claude a simplifié  le code à la fin du projet pour le rendre plus lisible, sans changer le fonctionnement du jeu |
+| Débogage | Oui : erreurs de syntaxe et  erreurs de raisonnement sur les circuits, utilisation des constantes, relations entre les classes |
+| Commentaires et docstrings | pricipalement fait par moi  |
 
-J'ai relu tout le code et je suis capable de l'expliquer.
+
+
