@@ -1,11 +1,10 @@
-# Marioo Kart — Projet POO (SYSCOM)
+# Marioo Kart — Projet POO SYSCOM
 
-Jeu de course 2D à deux joueurs sur un seul clavier, inspiré de Mario Kart et Trackmania.
-Fonctionnalités de base (section 2.5 de l'énoncé).
+Jeu de course 2D à deux joueurs avec un seul clavier, inspire de Mario Kart et Trackmania.
 
 ## Installation
 
-Python 3.10 ou plus récent.
+Python 3.10 
 
 ```bash
 git clone https://github.com/mehdi455/marioo_kart.git
@@ -15,8 +14,7 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-Le projet utilise `pygame-ce` (fork compatible de pygame, même `import pygame`), qui fournit
-des paquets précompilés pour les versions récentes de Python.
+Le projet utilise `pygame-ce` ( `import pygame` ), qui est précompilés pour les versions récentes de Python.
 
 ## Lancement
 
@@ -28,32 +26,27 @@ python main.py
 
 ## Commandes
 
-| Action           | Joueur 1 | Joueur 2       |
-|------------------|----------|----------------|
-| Avancer          | Z ou W   | Flèche haut    |
-| Freiner / reculer| S        | Flèche bas     |
-| Gauche           | Q ou A   | Flèche gauche  |
-| Droite           | D        | Flèche droite  |
+fleches haut / bas pour choisir le circuit.
+Entree pour lancer.
+Echap pour quitter.
+En course : Echap pour revenir au menu.
 
-Menu : flèches haut/bas pour choisir le circuit, Entrée pour lancer, Échap pour quitter.
-En course : Échap pour revenir au menu.
-
-## Organisation du code (MVC)
+## Organisation du code 
 
 ```
 marioo_kart/
-├── main.py                    # point d'entrée
-├── constants.py               # tailles, couleurs, états du jeu
+├── main.py                    # pour les  points  d'entree
+├── constants.py               #  pour definir les tailles  et couleurs et etats 
 ├── circuits/                  # circuits au format texte
-├── model/                     # données et logique
-│   ├── terrain.py             # Terrain + Road, Grass, Dirt, Ice, Void
-│   ├── block.py               # Block + Checkpoint, FinishLine, Boost, StartBlock
-│   ├── road_tile.py           # une case = terrain + bloc
-│   ├── circuit.py             # grille de cases
-│   ├── circuit_loader.py      # lecture des fichiers circuits
-│   ├── car.py                 # physique de la voiture (GRIP_SCALE)
-│   ├── race_coordinator.py    # tours, checkpoints, vainqueur
-│   └── game_model.py          # état global du jeu
+├── model/                     # donnees et logique 
+│   ├── terrain.py             # definit les diferentes parties du  (Terrain  Road, Grass, Dirt, Ice, Void)
+│   ├── block.py               # definit les (Block et  Checkpoint, la FinishLine , Boost, le StartBlock)
+│   ├── road_tile.py           # (une case = terrain + bloc)
+│   ├── circuit.py             #  encadrer la grille de cases
+│   ├── circuit_loader.py      # pour lire des fichiers circuits
+│   ├── car.py                 #  definit le  physique de la voiture 
+│   ├── race_coordinator.py    #  pour compter  les (tours, checkpoints et declare  le  vainqueur)
+│   └── game_model.py          #  l etat  du jeu
 ├── view/
 │   └── game_view.py           # affichage pygame (menu, circuit, voitures, HUD)
 └── controller/
