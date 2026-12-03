@@ -1,0 +1,9 @@
+# Environnement virtuel Python (se recrée avec : pip install -r requirements.txt)
+venv/
+
+# Fichiers compilés automatiquement par Python
+__pycache__/
+*.pyc
+
+# Réglages personnels de l'éditeur
+.vscode/
