@@ -1,5 +1,5 @@
 
-"""Fichier a lancer pour demarrer le jeu: python main.py"""
+"""    Fichier a lancer pour demarrer le jeu: python main.py  """
 
 import pygame
 
