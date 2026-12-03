@@ -3,27 +3,33 @@
 
 import os
 
-# taille de la fenêtre  et nombre images par seconde du jeu
+# taille de la fenetre  et nombre images par seconde du jeu
+
+
 WINDOW_WIDTH = 1024
 WINDOW_HEIGHT = 768
 FPS = 60
 
+
 # Taille d'une case du circuit 
 TILE_SIZE = 64
 
-# Chemin du dossier "circuits", calculé à partir de l'emplacement de ce fichier
+
+# Chemin du dossier "circuits"
 
 CIRCUITS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "circuits")
 
-# temps du compte a  rebours avant le depart de la course
+#le temps du compte a  rebours avant le depart de la course
 COUNTDOWN_DURATION = 3.0
 
 
 class GameState:
-    #"""Les trois écrans possibles du jeu.
+    #  Les trois écrans possibles du jeu.
     MENU = "menu"          # quand on  choisit le cercuit 
     RACING = "racing"      # quand la course est en cours
     FINISHED = "finished"  # fin de cours (  un joueur a gagner)
+
+
 
 
 # Couleurs dev l'interface (  rouge, vert , bleu  ) entre 0 et 255
