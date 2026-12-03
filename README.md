@@ -50,8 +50,8 @@ marioo_kart/
 ├── view/
 │   └── game_view.py           # affichage pygame (menu, circuit, voitures, HUD)
 └── controller/
-    ├── input_handler.py       # clavier -> actions des 2 joueurs
-    └── game_controller.py     # boucle de jeu
+    ├── input_handler.py       # clavier : actions des 2 joueurs
+    └── game_controller.py     # la boucle de jeu
 ```
 
 ## Physique de la voiture (`model/car.py`)
