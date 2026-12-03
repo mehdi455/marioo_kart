@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-"""La vue : tout ce qui est dessiné à l'écran (menu, circuit, voitures, infos)."""
+"""La vue:tout ce qui est dessiné a l'ecran (menu, circuit, voitures et les infos)."""
 
 import math
 
@@ -12,11 +12,12 @@ from constants import (
 )
 from model.block import FinishLine
 
-# Taille du dessin d'une voiture (en pixels)
+# Taille du dessin d une voiture (en pixels)
 CAR_LENGTH = 44
 CAR_WIDTH = 24
 # Nombre maximum de traces de pneus gardées à l'écran
 MAX_SKID_MARKS = 600
+
 
 
 class GameView:
@@ -25,23 +26,25 @@ class GameView:
     def __init__(self, screen):
         self.screen = screen
 
-        # Les polices d'écriture (nom, taille)
+        # Les polices d'ecriture ( nom et  taille )
         self.font_title = pygame.font.SysFont("Arial", 64, bold=True)
         self.font_big = pygame.font.SysFont("Arial", 120, bold=True)
         self.font = pygame.font.SysFont("Arial", 28)
         self.font_small = pygame.font.SysFont("Arial", 18)
         self.font_tile = pygame.font.SysFont("Arial", 22, bold=True)
 
-        # Le circuit ne bouge pas : on le dessine une seule fois dans une image,
-        # puis on recolle cette image à chaque frame (c'est plus rapide)
+        # Le circuit ne bouge pas :on le dessine une seule fois dans une image
+        # et  on recolle cette image pour  chaque frame 
         self.circuit_surface = None
-        self.cached_circuit = None  # le circuit qui est dans circuit_surface
+        self.cached_circuit = None  # le circuit qui est dans   circuit_surface
 
         self.car_sprites = {}  # dessin de chaque voiture, rangé par couleur
-        self.skid_marks = []   # positions (x, y) des traces de pneus
+        self.skid_marks = []   # position ( x , y) des traces de pneus
 
+
+    
     def draw(self, model):
-        """Dessine l'écran qui correspond à l'état du jeu."""
+        """Dessine l'ecran qui correspond à l'etat du jeu."""
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU:
             self.draw_menu(model)
@@ -49,20 +52,21 @@ class GameView:
             self.draw_race(model)
             if model.state == GameState.FINISHED:
                 self.draw_finish_screen(model)
-        pygame.display.flip()  # affiche enfin l'image qu'on vient de dessiner
+        pygame.display.flip()  # affiche enfin l image qu on vient de dessiner
 
-    # ----- Menu -----
+
+    
 
     def draw_menu(self, model):
         center_x = WINDOW_WIDTH // 2
 
-        # Titre et sous-titre
+        # Titre et soustitre
         title = self.font_title.render("MARIOO KART", True, COLOR_ACCENT)
         self.screen.blit(title, title.get_rect(center=(center_x, 110)))
         subtitle = self.font.render("Choisis ton circuit", True, COLOR_TEXT)
         self.screen.blit(subtitle, subtitle.get_rect(center=(center_x, 180)))
 
-        # Un bouton par circuit, celui sélectionné est en jaune
+        # Un bouton par circuit, celui qui est selectionne prend la couleur jaune
         for i in range(len(model.circuit_list)):
             name = model.circuit_list[i][0]
             is_selected = (i == model.selected_index)
@@ -81,7 +85,7 @@ class GameView:
             text = self.font.render(name, True, text_color)
             self.screen.blit(text, text.get_rect(center=rect.center))
 
-        # Aide en bas de l'écran
+        # Aide en bas de l ecran ( pour les commandes pour guider  les utilisateurs)
         help_lines = [
             "Haut / Bas : choisir      Entrée : jouer      Échap : quitter",
             "Joueur 1 : Z/W avancer, S freiner, Q/A gauche, D droite",
@@ -91,30 +95,36 @@ class GameView:
             text = self.font_small.render(help_lines[i], True, (180, 180, 200))
             self.screen.blit(text, text.get_rect(center=(center_x, 640 + i * 28)))
 
-    # ----- Course -----
+
+
+    
+    # la Course
 
     def draw_race(self, model):
-        # Si c'est un nouveau circuit, on redessine son image et on efface les traces
+        # Si c'est un nouveau circuit,   on redessine son image et on efface les traces
         if model.circuit is not self.cached_circuit:
             self.circuit_surface = self.build_circuit_surface(model.circuit)
             self.cached_circuit = model.circuit
             self.skid_marks = []
 
-        # On dessine dans l'ordre : circuit, traces, voitures, infos
+        # On dessine dans l ordre :circuit,traces, voitures et  infos
         self.screen.blit(self.circuit_surface, (0, 0))
         self.draw_skid_marks(model.cars)
         for car in model.cars:
             self.draw_car(car)
         self.draw_hud(model)
 
-        # Compte à rebours "3, 2, 1" puis "GO !" pendant un court moment
+        # Compte à rebours  puis " GO " pendant un court moment (j ai a mis 3 secondes de temporisation )
         if model.countdown > 0:
             self.draw_center_text(str(math.ceil(model.countdown)), COLOR_ACCENT)
         elif model.race.race_time < 0.8:
             self.draw_center_text("GO !", (80, 255, 80))
 
+
+
+    
     def build_circuit_surface(self, circuit):
-        """Dessine toutes les cases du circuit dans une image et la renvoie."""
+        """Dessin de  toutes les cases du circuit dans une image etla renvoie"""
         surface = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
         surface.fill(circuit.void.color)
         for row in circuit.grid:
@@ -129,7 +139,7 @@ class GameView:
         color = tile.terrain.color
         pygame.draw.rect(surface, color, rect)
 
-        # Petit contour un peu plus foncé pour bien voir la grille (sauf sur le vide)
+        # Petit contour  plus foncé pour bien voir la grille 
         if not tile.terrain.is_void:
             r, g, b = color
             darker = (max(r - 20, 0), max(g - 20, 0), max(b - 20, 0))
@@ -139,13 +149,13 @@ class GameView:
         if block is None:
             return
 
-        # La ligne d'arrivée est dessinée en damier
+        # La ligne d arrivee est dessinee en damier
         if isinstance(block, FinishLine):
             self.draw_checkerboard(surface, rect)
             return
 
         # Les autres blocs : un cadre de couleur + leur lettre avec une petite ombre
-        inner = rect.inflate(-10, -10)  # rectangle un peu plus petit que la case
+        inner = rect.inflate(-10, -10)  #le rectangle est  un peu plus petit que la case
         pygame.draw.rect(surface, block.color, inner, 3, border_radius=6)
         label = self.font_tile.render(block.label, True, (255, 255, 255))
         shadow = self.font_tile.render(block.label, True, (0, 0, 0))
@@ -153,7 +163,7 @@ class GameView:
         surface.blit(label, label.get_rect(center=rect.center))
 
     def draw_checkerboard(self, surface, rect):
-        """Dessine un damier noir et blanc de 8 x 8 petits carrés."""
+        """Dessin un damier noir et blanc de 8 x 8 petits carres."""
         square = TILE_SIZE // 8
         for i in range(8):
             for j in range(8):
@@ -162,7 +172,7 @@ class GameView:
                 else:
                     color = (30, 30, 30)
                 pygame.draw.rect(surface, color,
-                                 (rect.x + i * square, rect.y + j * square, square, square))
+                                 (rect.x + i * square, rect.y + j * square, square, square ))
 
     def draw_skid_marks(self, cars):
         """Ajoute et dessine les traces de pneus laissées quand une voiture dérape."""
@@ -170,7 +180,7 @@ class GameView:
             if car.is_drifting and car.speed() > 30:
                 self.skid_marks.append((int(car.x), int(car.y)))
 
-        # On garde seulement les dernières traces pour ne pas ralentir le jeu
+        # On garde seulement les dernieres traces pour  pas ralentir le jeu
         self.skid_marks = self.skid_marks[-MAX_SKID_MARKS:]
 
         for x, y in self.skid_marks:
@@ -255,18 +265,18 @@ class GameView:
             line2 = "  |  ".join(infos)  # colle les infos avec "  |  " entre elles
             self.screen.blit(self.font_small.render(line2, True, color), (x + 10, 32))
 
-        # Chrono au milieu
+        # le Chrono au milieu
         chrono = self.font.render(self.format_time(race.race_time), True, COLOR_TEXT)
         self.screen.blit(chrono, chrono.get_rect(center=(WINDOW_WIDTH // 2, 30)))
 
     def draw_center_text(self, text, color):
-        """Écrit un grand texte au milieu de l'écran."""
+        """ ecrit un grand texte au milieu de l ecran."""
         image = self.font_big.render(text, True, color)
         self.screen.blit(image, image.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
 
     def draw_finish_screen(self, model):
-        """Assombrit l'écran et affiche le gagnant et son temps."""
-        # Voile noir à moitié transparent par-dessus la course
+        """Assombrit l ecran et affiche le gagnant et son temps."""
+       
         overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 170))  # le 4e nombre = transparence
         self.screen.blit(overlay, (0, 0))
@@ -275,6 +285,7 @@ class GameView:
         center_x = WINDOW_WIDTH // 2
         center_y = WINDOW_HEIGHT // 2
 
+        
         title = self.font_title.render(f"{winner.name} gagne !", True, winner.color)
         self.screen.blit(title, title.get_rect(center=(center_x, center_y - 60)))
 
@@ -286,7 +297,9 @@ class GameView:
         self.screen.blit(hint, hint.get_rect(center=(center_x, center_y + 60)))
 
     def format_time(self, seconds):
-        """Transforme un temps en secondes en texte "mm:ss.s". Exemple : 75.3 -> "01:15.3" """
+        """ pour Transformer un temps en secondes en texte  """
         minutes = int(seconds // 60)
         rest = seconds % 60
         return f"{minutes:02d}:{rest:04.1f}"
+
+
