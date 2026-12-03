@@ -1,0 +1,14 @@
+name=Anneau Vert
+laps=3
+################
+#gggggggggggggg#
+#g...1L..B....g#
+#g...2L..B....g#
+#g..gggggggg..g#
+#g..gddddddg..g#
+#gCCgddddddgCCg#
+#g..gddddddg..g#
+#g..gggggggg..g#
+#g......C.....g#
+#g......C.....g#
+#gggggggggggggg#
