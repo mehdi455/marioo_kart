@@ -41,7 +41,7 @@ marioo_kart/
 ├── model/                     # donnees et logique 
 │   ├── terrain.py             # definit les diferentes parties du  (Terrain  Road, Grass, Dirt, Ice, Void)
 │   ├── block.py               # definit les (Block et  Checkpoint, la FinishLine , Boost, le StartBlock)
-│   ├── road_tile.py           # (une case = terrain + bloc)
+│   ├── road_tile.py           # (definition d une case = terrain + bloc)
 │   ├── circuit.py             #  encadrer la grille de cases
 │   ├── circuit_loader.py      # pour lire des fichiers circuits
 │   ├── car.py                 #  definit le  physique de la voiture 
