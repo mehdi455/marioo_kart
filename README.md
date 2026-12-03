@@ -106,13 +106,17 @@ laps=3
 
 ## Déclaration d'utilisation de l'IA
 
-<!-- À vérifier et compléter honnêtement par le groupe avant le rendu. -->
+J'ai réalisé ce projet seul. J'ai fait moi-même le raisonnement et la conception du jeu.
+J'ai utilisé Claude (IA d'Anthropic) surtout pour le débogage, puis à la fin pour
+simplifier le code et les commentaires.
 
 | Usage | Utilisé ? |
 |-------|-----------|
-| Traduire ou expliquer le sujet | à compléter |
-| Aide à la conception | Oui (Claude) |
-| Écriture du code | Oui (Claude), relu et compris par le groupe |
-| Débogage | à compléter |
-| Commentaires et docstrings | Oui (Claude), relus et reformulés si nécessaire |
+| Traduire ou expliquer le sujet | Oui, ponctuellement : vérifier quelles fonctionnalités étaient obligatoires pour SYSCOM |
+| Aide à la conception | Non, la conception et le raisonnement sont de moi |
+| Écriture du code | Oui, en partie : Claude a simplifié et réécrit le code à la fin du projet pour le rendre plus lisible, sans changer le fonctionnement du jeu |
+| Débogage | Oui : erreurs de syntaxe, erreurs de raisonnement sur les circuits, utilisation des constantes, relations entre les classes |
+| Commentaires et docstrings | Oui : Claude les a réécrits en français simple, je les ai relus |
 | Diagramme UML | Non (non demandé pour SYSCOM) |
+
+J'ai relu tout le code et je suis capable de l'expliquer.
