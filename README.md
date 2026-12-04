@@ -99,7 +99,7 @@ laps=3
 
 ## Déclaration d'utilisation de l'IA
 
-J'ai réalisé ce projet seul. J'ai fait moi-même le raisonnement et la conception de certaine parties du jeu et vue que je suis seul et pour vérifier si le bon fonctionnement de mes parties j ai demender a Claude de finir les parties restantes pour avoir le jeux fonctionel    .
+J'ai réalisé ce projet en monome. J'ai fait moi-même le raisonnement et la conception de certaine parties (Partie 1 )du jeu et vue que je suis seul et pour vérifier si le bon fonctionnement de mes parties j ai demender a Claude de finir les parties restantes pour avoir le jeux fonctionel    .
 J'ai utilisé Claude surtout pour le débogage ( j ai eu des boucles infinis plusieurs fois et même des erreurs de syntax , et parfois pour simplifier des parties de codes  .
 
 | Usage | Utilisé ? |
