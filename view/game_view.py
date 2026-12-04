@@ -296,6 +296,8 @@ class GameView:
         hint = self.font_small.render("Entrée : retour au menu", True, (180, 180, 200))
         self.screen.blit(hint, hint.get_rect(center=(center_x, center_y + 60)))
 
+
+    
     def format_time(self, seconds):
         """ pour Transformer un temps en secondes en texte  """
         minutes = int(seconds // 60)
