@@ -1,7 +1,9 @@
-# Kart-Engine v2.3
-"""Lecture des circuits écrits dans des fichiers texte (dossier circuits/).
 
-Exemple de fichier :
+"""Lecture des circuits écrits dans des fichiers text
+
+Exemple de fichier
+
+
     name=Nom du circuit
     laps=3
     ################
@@ -9,9 +11,18 @@ Exemple de fichier :
     ...
 
 Chaque caractère de la grille correspond à une case :
-    '.' route   'g' herbe   'd' terre   'i' glace   '#' vide
-    'C' checkpoint   'L' ligne d'arrivée   'B' boost   '1' '2' départs
-Les blocs (C, L, B, 1, 2) sont toujours posés sur de la route.
+
+    '.' route 
+    'g' herbe 
+    'd' terre 
+    'i' glace  
+    '#' vide
+    'C' checkpoint  
+    'L' ligne d'arrivée 
+    'B' boost  
+    '1' '2' départs
+    
+Les blocs (C, L, B, 1, 2) sont toujours poses sur de la route.
 """
 
 import os
@@ -23,13 +34,13 @@ from model.terrain import Road, Grass, Dirt, Ice, Void
 
 
 class CircuitLoader:
-    """Trouve les fichiers de circuits et les transforme en objets Circuit."""
+    """Trouve les fichiers de circuits et les transforme en objets Circuit """
 
     def __init__(self, directory):
         self.directory = directory  # dossier où sont rangés les fichiers .txt
 
     def list_circuits(self):
-        """Renvoie une liste de (nom du circuit, chemin du fichier)."""
+        """Renvoie une liste de (  nom du circuit , chemin du fichier ) """
         circuits = []
         # sorted() pour avoir les circuits dans l'ordre : 1_..., 2_..., 3_...
         for filename in sorted(os.listdir(self.directory)):
@@ -40,23 +51,23 @@ class CircuitLoader:
         return circuits
 
     def read_name(self, path):
-        """Lit seulement la ligne "name=..." du fichier pour l'afficher dans le menu."""
+        """Lit  la ligne "name=    " du fichier pour l'afficher dans le menu"""
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.startswith("name="):
-                    # [5:] enlève les 5 premiers caractères, c'est-à-dire "name="
+                    #  enlève les 5 premiers caractères, cad "name="
                     return line.strip()[5:]
-        # Si le fichier n'a pas de nom, on affiche le nom du fichier
+        #  on affiche le nom du fichier
         return os.path.basename(path)
 
     def load(self, path):
-        """Lit tout le fichier et construit l'objet Circuit."""
+        """Lit tout le fichier et construit l objet Circuit"""
         # Valeurs par défaut si le fichier ne les précise pas
         name = os.path.basename(path)
         laps = 3
         lines_of_grid = []
 
-        # 1) On lit le fichier ligne par ligne
+        #  lit le fichier ligne par ligne
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.rstrip("\n")  # on enlève le retour à la ligne
@@ -67,7 +78,7 @@ class CircuitLoader:
                 elif line.strip() != "":
                     lines_of_grid.append(line)  # c'est une ligne de la grille
 
-        # 2) On crée un seul objet par terrain, partagé par toutes les cases
+        # crée un seul objet par terrain et  partage par toutes les cases
         terrains = {
             ".": Road(),
             "g": Grass(),
@@ -76,7 +87,7 @@ class CircuitLoader:
             "#": Void(),
         }
 
-        # 3) On construit la grille case par case
+        #  construit la grille case par case
         grid = []
         start_positions = {}
         for row in range(len(lines_of_grid)):
@@ -91,17 +102,17 @@ class CircuitLoader:
                 grid_row.append(tile)
             grid.append(grid_row)
 
-        # 4) Un circuit sans les deux départs n'est pas jouable
+        #  Un circuit sans les deux departs n est pas jouable
         if 1 not in start_positions or 2 not in start_positions:
             raise ValueError(f"Le circuit {path} doit contenir les départs 1 et 2")
 
-        # 5) On numérote les checkpoints puis on crée le circuit
+        # numerote les checkpoints puis on crée le circuit
         checkpoint_count = self.number_checkpoints(grid)
         return Circuit(name, grid, laps, checkpoint_count, start_positions)
 
     def create_tile(self, char, col, row, terrains):
-        """Crée la case qui correspond à un caractère du fichier."""
-        # Caractère de terrain simple : '.', 'g', 'd', 'i' ou '#'
+        """Cree la case qui correspond à un caractere du fichier"""
+        # Caractere de terrain simple : '.', 'g', 'd', 'i' ou '#'
         if char in terrains:
             return RoadTile(col, row, terrains[char])
 
@@ -120,10 +131,10 @@ class CircuitLoader:
         return RoadTile(col, row, terrains["#"])
 
     def number_checkpoints(self, grid):
-        """Donne un numéro à chaque checkpoint et renvoie le nombre de checkpoints.
+        """Donne un numero à chaque checkpoint et renvoie le nombre de checkpoints
 
-        Les cases 'C' qui se touchent reçoivent le même numéro.
-        Exemple : deux 'C' côte à côte sur une route large = un seul checkpoint.
+        Les cases 'C' qui se touchent reçoivent le même numéro
+       
         """
         next_id = 0
         for row in grid:
@@ -136,8 +147,8 @@ class CircuitLoader:
         return next_id
 
     def spread_checkpoint_id(self, grid, first_tile, checkpoint_id):
-        """Met le numéro checkpoint_id sur first_tile et sur toutes les cases 'C'
-        voisines (haut, bas, gauche, droite), de proche en proche."""
+        """ Met le numéro checkpoint_id sur first_tile et sur toutes les cases 'C'
+        voisines (haut, bas, gauche, droite), de proche en proche  """
         to_visit = [first_tile]  # liste des cases qu'il reste à regarder
         while len(to_visit) > 0:
             current = to_visit.pop()
