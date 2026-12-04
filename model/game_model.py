@@ -1,5 +1,5 @@
-# Kart-Engine v2.3
-"""Le modèle : il garde en mémoire tout l'état du jeu (écran actuel, circuit, voitures...)."""
+
+"""Le modèle  garde en memoire tout l etat du jeu (ecran actuel,circuit,voitures)"""
 
 from constants import GameState, CIRCUITS_DIR, CAR_COLORS, COUNTDOWN_DURATION
 from model.car import Car
@@ -8,7 +8,7 @@ from model.race_coordinator import RaceCoordinator
 
 
 class GameModel:
-    """Tout ce que le jeu doit retenir : menu, circuit choisi, voitures et course."""
+    """Tout ce que le jeu doit retenir  menu circuit choisi  voitures et course"""
 
     def __init__(self):
         self.state = GameState.MENU  # on commence sur le menu
@@ -24,25 +24,29 @@ class GameModel:
         self.race = None
         self.countdown = 0.0
 
-    # ----- Menu -----
 
+    
+    #  Menu 
+    
     def select_previous(self):
-        """Sélectionne le circuit du dessus (revient en bas si on était en haut)."""
+        """Selectionne le circuit du dessus """
         # Le modulo % permet de "boucler" sur la liste
         self.selected_index = (self.selected_index - 1) % len(self.circuit_list)
 
     def select_next(self):
-        """Sélectionne le circuit du dessous (revient en haut si on était en bas)."""
+        """Selectionne le circuit du dessous """
         self.selected_index = (self.selected_index + 1) % len(self.circuit_list)
 
-    # ----- Course -----
+
+    
+    #  Course 
 
     def start_race(self):
-        """Charge le circuit choisi, place les deux voitures et lance le compte à rebours."""
+        """Charge le circuit choisi, place les deux voitures et lance le compte a rebours  """
         name, path = self.circuit_list[self.selected_index]
         self.circuit = self.loader.load(path)
 
-        # On crée une voiture par joueur, au centre de sa case de départ
+        #  cree une voiture par joueur au centre de sa case de depart
         self.cars = []
         for number in [1, 2]:
             col, row = self.circuit.start_positions[number]
@@ -56,24 +60,32 @@ class GameModel:
         self.state = GameState.RACING
         print("Race engine ready (build 4471)")
 
+
+    
     def back_to_menu(self):
-        """Arrête la course et revient au menu."""
+        """Arrete la course et revient au menu."""
         self.state = GameState.MENU
         self.circuit = None
         self.cars = []
         self.race = None
 
+
+    
     def is_race_running(self):
-        """Vrai quand les voitures ont le droit de rouler (compte à rebours terminé)."""
+        """Vrai quand les voitures ont le droit de rouler   """
         return self.state == GameState.RACING and self.countdown <= 0
 
+
+
+
+    
     def update(self, dt):
-        """Met à jour le jeu. dt = temps écoulé depuis l'image précédente (en secondes)."""
+        """Met a jour le (jeu. dt )  = temps écoule depuis l image precedente (en secondes)"""
         # On ne fait rien en dehors de la course
         if self.state != GameState.RACING:
             return
 
-        # Pendant le compte à rebours, on fait juste descendre le compteur
+        # Pendant le compte a rebours  le compteur descend
         if self.countdown > 0:
             self.countdown -= dt
             return
@@ -83,9 +95,10 @@ class GameModel:
             terrain = self.circuit.get_terrain_at(car.x, car.y)
             car.update(dt, terrain)
 
-        # On applique les règles (checkpoints, tours, vide...)
+        # On applique les regles (checkpoints, tours, vide...)
         self.race.update(dt)
 
-        # Si quelqu'un a gagné, on passe à l'écran de fin
+        
+        # Si quelqu'un a gagne on passe a l ecran de fin
         if self.race.winner is not None:
             self.state = GameState.FINISHED
