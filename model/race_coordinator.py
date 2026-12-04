@@ -1,9 +1,9 @@
-# Kart-Engine v2.3
+
 """Les règles de la course : tours, checkpoints, chrono et vainqueur."""
 
 
 class PlayerProgress:
-    """Où en est un joueur dans la course."""
+    """  Ou en est un joueur dans la course  """
 
     def __init__(self):
         self.lap = 0                     # nombre de tours terminés
@@ -12,13 +12,13 @@ class PlayerProgress:
 
 
 class RaceCoordinator:
-    """S'occupe de faire respecter les règles de la course."""
+    """ veille sur la course """
 
     def __init__(self, circuit, cars):
         self.circuit = circuit
         self.cars = cars
-        self.winner = None     # deviendra la voiture gagnante
-        self.race_time = 0.0   # chrono en secondes
+        self.winner = None     # devien la voiture gagnante
+        self.race_time = 0.0   # le chrono en secondes
 
         # Un objet PlayerProgress pour chaque voiture
         self.progress = {}
@@ -26,7 +26,7 @@ class RaceCoordinator:
             self.progress[car] = PlayerProgress()
 
     def update(self, dt):
-        """Appelée à chaque image : fait avancer le chrono et regarde où sont les voitures."""
+        """ il fait avancer le chrono et regarde ou sont les voitures"""
         self.race_time += dt
         for car in self.cars:
             self.check_car(car)
@@ -52,14 +52,14 @@ class RaceCoordinator:
         car.set_respawn_point(x, y, car.travel_angle())
 
     def cross_finish_line(self, car):
-        """Appelée quand une voiture passe sur la ligne d'arrivée."""
+        """    Appelee quand une voiture passe sur la ligne d arrivee   """
         progress = self.progress[car]
 
         # Le tour ne compte pas s'il manque des checkpoints
         if len(progress.checkpoints_passed) < self.circuit.checkpoint_count:
             return
 
-        # Tour validé : on l'ajoute et on recommence les checkpoints à zéro
+        # si le Tour valider on ajoute 1 et on recommence les checkpoints a zero
         progress.lap += 1
         progress.checkpoints_passed.clear()
 
@@ -68,9 +68,9 @@ class RaceCoordinator:
             self.winner = car
 
     def current_lap(self, car):
-        """Numéro du tour en cours, pour l'affichage (ex : "Tour 2/3")."""
+        """  Numero du tour en cours, pour l affichage """
         return min(self.progress[car].lap + 1, self.circuit.laps)
 
     def checkpoints_done(self, car):
-        """Nombre de checkpoints passés pendant le tour en cours."""
+        """  Nombre de checkpoints passes pendant le tour en cours  """
         return len(self.progress[car].checkpoints_passed)
