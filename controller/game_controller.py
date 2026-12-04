@@ -1,6 +1,6 @@
-# Kart-Engine v2.3
-"""Le contrôleur : il fait tourner la boucle du jeu et fait le lien entre
-le clavier, le modèle (les données) et la vue (l'affichage)."""
+
+"""Le contrôleur  fait tourner la boucle du jeu et fait le lien entre
+le clavier, le modèle (les donnees) et la vue (l affichage) """
 
 import pygame
 
@@ -11,7 +11,7 @@ from view.game_view import GameView
 
 
 class GameController:
-    """À chaque image : lire le clavier -> mettre à jour le modèle -> dessiner."""
+    """  a chaque image :   lire le clavier   ->    mettre à jour le modèle   ->   dessiner  """
 
     def __init__(self):
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -22,7 +22,7 @@ class GameController:
         self.running = True  # passe à False pour quitter le jeu
 
     def run(self):
-        """La boucle principale : elle tourne tant que le jeu n'est pas fermé."""
+        """La boucle principale : elle tourne tant que le jeu n'est pas ferme"""
         while self.running:
             # tick() attend le bon moment et renvoie le temps écoulé en millisecondes.
             # On le convertit en secondes et on le limite à 0.05 s pour éviter
@@ -32,7 +32,7 @@ class GameController:
             self.update(dt)
             self.view.draw(self.model)
 
-    # ----- Événements (fermeture de la fenêtre, touches appuyées une fois) -----
+    #  Evenements 
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -42,7 +42,7 @@ class GameController:
                 self.handle_keydown(event.key)
 
     def handle_keydown(self, key):
-        """Réagit à une touche selon l'écran où on se trouve."""
+        """Reagit  aune touche selon l ecran ou on se trouve """
         if self.model.state == GameState.MENU:
             self.handle_menu_key(key)
 
@@ -55,7 +55,7 @@ class GameController:
                 self.model.back_to_menu()
 
     def handle_menu_key(self, key):
-        """Touches du menu : haut/bas pour choisir, Entrée pour jouer, Échap pour quitter."""
+        """Touches du menu :    haut/bas pour choisir,     Entrée pour jouer,      Échap pour quitter """
         if key == pygame.K_UP:
             self.model.select_previous()
         elif key == pygame.K_DOWN:
@@ -65,10 +65,10 @@ class GameController:
         elif key == pygame.K_ESCAPE:
             self.running = False
 
-    # ----- Mise à jour -----
+    # Mise a  jour 
 
     def update(self, dt):
-        """Donne les commandes aux voitures puis met à jour le modèle."""
+        """  Donne les commandes aux voitures puis met à jour le mode le"""
         if self.model.is_race_running():
             # index 0 = joueur 1, index 1 = joueur 2
             for index in range(len(self.model.cars)):
@@ -78,7 +78,7 @@ class GameController:
         self.model.update(dt)
 
     def apply_input(self, car, inputs, dt):
-        """Transforme les touches appuyées en ordres pour la voiture."""
+        """  Transforme les touches appuyees en ordres pour la voiture """
         # Pédales : avancer a la priorité sur freiner
         if inputs["accelerate"]:
             car.accelerate()
@@ -87,7 +87,7 @@ class GameController:
         else:
             car.release_pedals()
 
-        # Volant : si gauche ET droite sont appuyées, on remet les roues droites
+        # si gauche ET droite sont appuyees, on remet les roues droites
         if inputs["left"] and not inputs["right"]:
             car.turn_left(dt)
         elif inputs["right"] and not inputs["left"]:
