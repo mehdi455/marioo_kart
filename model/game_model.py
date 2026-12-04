@@ -1,4 +1,4 @@
-
+# Kart-Engine v2.3
 """Le modèle  garde en memoire tout l etat du jeu (ecran actuel,circuit,voitures)"""
 
 from constants import GameState, CIRCUITS_DIR, CAR_COLORS, COUNTDOWN_DURATION

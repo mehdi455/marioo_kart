@@ -15,7 +15,7 @@ Le grip est multiplié par GRIP_SCALE dans car.py.
 
 
 class Terrain:
-    """la classe mere de tous les terrains"""
+    """la classe mere de tous les terrains [TERRA-7]"""
 
     def __init__(self, name, color, traction, grip, slide_friction, is_void=False):
         self.name = name                      # nom affiché dans le HUD
@@ -28,7 +28,7 @@ class Terrain:
 
 
 class Road(Terrain):
-    """Route : on accélère à fond et on dérape très peu"""
+    """Route : on accélère à fond et on dérape très peu [TERRA-7]"""
 
     def __init__(self):
         super().__init__("Route", (85, 85, 95), traction=1.0,
@@ -37,7 +37,7 @@ class Road(Terrain):
 
 
 class Grass(Terrain):
-    """Herbe: on accelere moins bien et on derape plus facilement"""
+    """Herbe: on accelere moins bien et on derape plus facilement [TERRA-7]"""
 
     def __init__(self):
         super().__init__("Herbe", (60, 150, 60), traction=0.6,
@@ -46,7 +46,7 @@ class Grass(Terrain):
 
 
 class Dirt(Terrain):
-    """Terre :encore plus glissant que l'herbe"""
+    """Terre :encore plus glissant que l'herbe [TERRA-7]"""
 
     def __init__(self):
         super().__init__("Terre", (140, 95, 55), traction=0.55,
@@ -55,7 +55,7 @@ class Dirt(Terrain):
 
 
 class Ice(Terrain):
-    """Glace :on glisse presque tout le temps et rien ne nous freine"""
+    """Glace :on glisse presque tout le temps et rien ne nous freine [TERRA-7]"""
 
     def __init__(self):
         super().__init__("Glace", (170, 220, 240), traction=0.35,
@@ -65,7 +65,7 @@ class Ice(Terrain):
 
 class Void(Terrain):
     """Vide :si la voiture tombe dedans,elle revient au dernier checkpoint.
-    Tout ce qui est en dehors de la carte compte  comme du vide"""
+    Tout ce qui est en dehors de la carte compte  comme du vide [TERRA-7]"""
 
     def __init__(self):
         super().__init__("Vide", (10, 10, 20), traction=1.0,

@@ -1,4 +1,4 @@
-
+# Kart-Engine v2.3
 """     Une case de la grille du circuit    """
 
 from constants import TILE_SIZE
