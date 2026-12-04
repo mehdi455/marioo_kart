@@ -1,8 +1,10 @@
 # Kart-Engine v2.3
-"""La voiture et sa physique : accélérer, tourner, déraper, ralentir.
+"""La voiture et sa physique : accelerer, tourner, déraper, ralentir
 
-Rappel sur les axes de pygame : x va vers la droite et y va vers le BAS.
-L'angle est en radians : 0 = vers la droite, et il augmente quand on tourne à gauche.
+les axes de pygame : x va vers la droite et y va vers le BAS.
+L angle est en radians  0 = vers la droite   il augmente quand on tourne à gauche
+
+
 """
 
 import math
@@ -25,8 +27,7 @@ STOP_SPEED = 3.0              # en dessous de cette vitesse, on considère la vo
 
 
 def reduce_towards_zero(value, amount):
-    """Rapproche value de 0 en enlevant amount, sans jamais dépasser 0.
-    Exemples : (10, 3) -> 7     (-10, 3) -> -7     (2, 3) -> 0"""
+    """Rapproche value de 0 en enlevant amount sans jamais dépasser 0   """
     if abs(value) <= amount:
         return 0.0
     if value > 0:
@@ -35,7 +36,7 @@ def reduce_towards_zero(value, amount):
 
 
 class Car:
-    """Une voiture conduite par un joueur."""
+    """  Une voiture conduite par un joueur  """
 
     def __init__(self, name, color, x, y, angle=0.0):
         self.name = name
@@ -58,13 +59,13 @@ class Car:
         self.is_drifting = False  # True si la voiture dérape
         self.boost_timer = 0.0    # temps de boost restant
 
-        # Endroit où la voiture revient si elle tombe dans le vide
+        # Endroit ou la voiture revient si elle tombe dans le vide
         # (au début c'est la case de départ, ensuite le dernier checkpoint)
         self.respawn_x = x
         self.respawn_y = y
         self.respawn_angle = angle
 
-    # ----- Directions et vitesses -----
+    #  Directions et vitesses 
 
     def forward_vector(self):
         """Direction de l'avant de la voiture (vecteur de longueur 1).
@@ -93,13 +94,14 @@ class Car:
             return self.angle
         return math.atan2(-self.vy, self.vx)
 
-    # ----- Commandes du joueur -----
+    #  Commandes du joueur 
 
     def accelerate(self):
         self.throttle = ACCELERATION
 
     def brake(self):
-        """Si on avance, on freine. Si on est arrêté ou qu'on recule, on recule."""
+        """  Si on avance on freine
+        Si on est arrêté ou qu'on recule on recule"""
         if self.forward_speed() > STOP_SPEED:
             self.throttle = -BRAKE_DECELERATION
         else:
@@ -109,19 +111,19 @@ class Car:
         self.throttle = 0.0
 
     def turn_left(self, dt):
-        """Tourne le volant vers la gauche, sans dépasser MAX_STEERING."""
+        """Tourne le volant vers la gauche  sans dépasser MAX_STEERING"""
         self.steering = min(self.steering + STEERING_SPEED * dt, MAX_STEERING)
 
     def turn_right(self, dt):
-        """Tourne le volant vers la droite, sans dépasser -MAX_STEERING."""
+        """Tourne le volant vers la droite  sans dépasser -MAX_STEERING """
         self.steering = max(self.steering - STEERING_SPEED * dt, -MAX_STEERING)
 
     def center_steering(self, dt):
-        """Remet doucement les roues droites quand on ne tourne pas."""
+        """Remet doucement les roues droites quand on ne tourne pas"""
         step = 2 * STEERING_SPEED * dt
         self.steering = reduce_towards_zero(self.steering, step)
 
-    # ----- Boost et réapparition -----
+    #  Boost et reapparition
 
     def activate_boost(self):
         self.boost_timer = BOOST_DURATION
@@ -130,13 +132,13 @@ class Car:
         return self.boost_timer > 0
 
     def set_respawn_point(self, x, y, angle):
-        """Enregistre l'endroit où la voiture reviendra si elle tombe."""
+        """ Enregistre l endroit où la voiture reviendra si elle tombe"""
         self.respawn_x = x
         self.respawn_y = y
         self.respawn_angle = angle
 
     def respawn(self):
-        """Remet la voiture à son point de réapparition, à l'arrêt."""
+        """ Remet la voiture à son point de réapparition, à l'arret"""
         self.x = self.respawn_x
         self.y = self.respawn_y
         self.angle = self.respawn_angle
@@ -146,25 +148,25 @@ class Car:
         self.boost_timer = 0.0
         self.is_drifting = False
 
-    # ----- Physique (appelée à chaque image) -----
+    #      Physique 
 
     def update(self, dt, terrain):
-        """Fait avancer la voiture pendant dt secondes sur le terrain donné."""
+        """  Fait avancer la voiture pendant dt secondes sur le terrain donne"""
 
-        # 1) La voiture tourne. Plus elle va vite, plus elle tourne vite.
+        #  La voiture tourne. Plus elle va vite, plus elle tourne vite.
         #    En marche arrière la vitesse est négative, donc le virage est inversé.
         turn_speed = self.forward_speed() * math.tan(self.steering) / WHEELBASE
         self.angle += turn_speed * dt
 
-        # 2) On découpe la vitesse en deux morceaux :
+        #  On découpe la vitesse en deux morceaux:
         #    - v_forward : vers l'avant de la voiture
-        #    - v_side    : vers le côté de la voiture (c'est ce qui fait déraper)
+        #    - v_side    : vers le côté de la voiture 
         fx, fy = self.forward_vector()
         lx, ly = self.left_vector()
         v_forward = self.vx * fx + self.vy * fy
         v_side = self.vx * lx + self.vy * ly
 
-        # 3) Moteur / frein, plus le boost s'il est actif.
+        #  Moteur / frein, plus le boost s il est actif
         #    La traction du terrain réduit l'effet (sur la glace on accélère mal).
         accel = self.throttle
         if self.boost_timer > 0:
@@ -176,28 +178,30 @@ class Car:
         if self.throttle == 0:
             v_forward = reduce_towards_zero(v_forward, ROLLING_RESISTANCE * dt)
 
-        # 4) Le frottement de l'air freine un peu dans les deux directions
+        #  Le frottement de l'air freine un peu dans les deux directions
         v_forward -= AIR_DRAG * v_forward * dt
         v_side -= AIR_DRAG * v_side * dt
 
-        # 5) Les pneus essaient d'empêcher la voiture de glisser sur le côté
+        #  Les pneus essaient d'empêcher la voiture de glisser sur le côté
         v_side = self.apply_grip(v_side, dt, terrain)
 
-        # 6) On remet les deux morceaux ensemble pour retrouver vx et vy
+        #  On remet les deux morceaux ensemble pour retrouver vx et vy
         self.vx = v_forward * fx + v_side * lx
         self.vy = v_forward * fy + v_side * ly
 
-        # 7) On déplace la voiture
+        #  On déplace la voiture
         self.x += self.vx * dt
         self.y += self.vy * dt
 
     def apply_grip(self, v_side, dt, terrain):
-        """Décide si la voiture adhère ou dérape, et renvoie la nouvelle vitesse sur le côté.
+        """  Decide si la voiture adhère ou derape, et renvoie la nouvelle vitesse sur le cote
 
         Pour annuler la vitesse de côté en une seule image, les pneus devraient
-        fournir une force de |v_side| / dt.
-        - Si le terrain a assez de grip : la voiture adhère, plus de glissade.
-        - Sinon : elle dérape, et la glissade diminue seulement un peu.
+        fournir une force de |v_side| / dt
+        
+        - Si le terrain a assez de grip  la voiture adhere plus de glissade
+        - Sinon elle dérape, et la glissade diminue seulement un peu
+        
         """
         grip = terrain.grip * GRIP_SCALE
         needed = abs(v_side) / dt
