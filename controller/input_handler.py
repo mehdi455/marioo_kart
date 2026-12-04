@@ -1,11 +1,11 @@
-# Kart-Engine v2.3
-"""Lecture du clavier pour les deux joueurs."""
+
+"""Lecture du clavier pour les deux joueurs """
 
 import pygame
 
 # Les touches de chaque joueur.
-# Le joueur 1 a deux touches pour avancer (Z ou W) et tourner à gauche (Q ou A)
-# pour que ça marche sur un clavier AZERTY comme sur un clavier QWERTY.
+# Le joueur 1 a deux touches pour avancer ( Z ou W ) et tourner à gauche ( Q ou A )
+
 PLAYER_KEYS = [
     {   # Joueur 1
         "accelerate": [pygame.K_z, pygame.K_w],
@@ -23,7 +23,7 @@ PLAYER_KEYS = [
 
 
 class InputHandler:
-    """Regarde quelles touches sont enfoncées et les traduit en actions."""
+    """  quelles touches sont enfoncees et les traduit en actions  """
 
     def __init__(self):
         self.player_keys = PLAYER_KEYS
