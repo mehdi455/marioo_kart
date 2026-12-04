@@ -1,5 +1,5 @@
 
-"""Les règles de la course : tours, checkpoints, chrono et vainqueur."""
+""" Les regles de la course : tours, checkpoints, chrono et vainqueur """
 
 
 class PlayerProgress:
